@@ -24,6 +24,24 @@ When `CMUX_WORKSPACE_ID` is set, cmux also exposes:
 
 **If `CMUX_WORKSPACE_ID` is unset, do NOT attempt any cmux commands.** Fall back to standard terminal behaviour.
 
+## Remote SSH Sessions
+
+When connected via `cmux ssh`, cmux auto-deploys a Go relay daemon (`cmuxd-remote`) to the remote host. This means **cmux commands work from inside SSH sessions** — they relay back to your local Mac via a reverse SSH tunnel.
+
+| Feature | Plain `ssh` | `cmux ssh` |
+|---------|------------|------------|
+| `cmux notify` / `set-progress` relay to local sidebar | ❌ | ✅ |
+| Browser panes route through remote network | ❌ | ✅ |
+| Drag-and-drop file transfer (scp) | ❌ | ✅ |
+| Auto-reconnect with session persistence | ❌ | ✅ |
+| tmux command compatibility | N/A | ✅ (translated to cmux) |
+
+The relay daemon is stored at `~/.cmux/bin/cmuxd-remote/<version>/<os>-<arch>/` on the remote and verified via SHA-256 manifest. When symlinked as `cmux`, it dispatches commands through the relay automatically.
+
+**Detection still works:** `CMUX_SOCKET_PATH` is set in `cmux ssh` sessions, pointing to the relay endpoint. Check the same env vars as local sessions.
+
+**Note:** Not all commands may be available remotely. Terminal control commands that create local panes/workspaces work (they execute on your Mac). Browser panes route through the remote network. The agent skill files still need to be present on the remote for the agent to read them — sync via dotfiles (chezmoi) or manual copy.
+
 ## Hierarchy
 
 cmux uses a 4-tier resource model:

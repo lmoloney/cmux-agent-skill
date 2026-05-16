@@ -24,6 +24,11 @@ If `CMUX_WORKSPACE_ID` is set, the `cmux` CLI is on PATH and you can use all
 commands below. If unset, **do not attempt any cmux operations** — fall back
 to standard terminal behaviour.
 
+**Remote SSH sessions:** When connected via `cmux ssh`, a relay daemon on the
+remote host proxies cmux commands back to the local Mac. Detection env vars
+are set, and commands like `set-progress`, `notify`, and `new-split` work
+from inside SSH sessions. See [references/core.md](references/core.md) for details.
+
 ## Quick Orientation
 
 ```bash
@@ -156,7 +161,7 @@ See [references/patterns.md](references/patterns.md) for the complete pattern li
 
 - macOS 14.0 or later
 - cmux installed and running (`brew tap manaflow-ai/cmux && brew install --cask cmux`)
-- Commands run inside a cmux terminal session
+- Commands run inside a cmux terminal session (local or via `cmux ssh`)
 
 ## Verified Against
 
